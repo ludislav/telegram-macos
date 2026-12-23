@@ -1,6 +1,7 @@
 import DocumentXPC
 import SwiftSignalKit
 import Foundation
+import LoomUI
 import Postbox
 import TelegramCore
 
