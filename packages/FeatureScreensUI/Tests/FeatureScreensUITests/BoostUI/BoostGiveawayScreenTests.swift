@@ -1,4 +1,5 @@
 import InputDataUI
+import LoomAppKit
 import LoomCore
 import LoomTelegram
 import LoomUI
@@ -31,7 +32,6 @@ final class BoostGiveawayScreenTests: XCTestCase {
     override func setUp() {
         super.setUp()
         FeatureScreensTestTheme.install()
-        BoostLoomScreens.register()
         calls = []
     }
 
@@ -98,7 +98,9 @@ final class BoostGiveawayScreenTests: XCTestCase {
         let previous = BoostHooks.placeholder
         BoostHooks.install(hooks)
         defer { BoostHooks.install(previous) }
-        let host = BoostLoomScreens.giveawayHost(FeatureTestAccountContext())
+        let context = FeatureTestAccountContext()
+        context.window = Window(contentRect: NSRect(x: 0, y: 0, width: 200, height: 200), styleMask: [.borderless], backing: .buffered, defer: true)
+        let host = BoostLoomScreens.giveawayHost(context)
         var picked: [[PeerId]] = []
         let call = LoomCall { _, _ in }
         _ = host.pickRecipients(PeerId(7), [], false, call) { picked.append($0) }
