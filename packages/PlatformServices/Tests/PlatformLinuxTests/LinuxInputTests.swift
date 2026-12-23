@@ -141,6 +141,13 @@ final class LinuxInputTests: XCTestCase {
         XCTAssertTrue(host.posted[0].atStart)
     }
 
+    func testAKeyThatCannotGoStraightToItsWindowIsLeftToTheCaller() {
+        let host = FakeHost()
+        let input = LinuxInput(host: host)
+        XCTAssertFalse(input.sendToWindow(LinuxInputEvent(typeMask: keyDown, location: .zero)))
+        XCTAssertTrue(host.posted.isEmpty)
+    }
+
     func testMouseLocationAndButtonCountAreNormalized() {
         let host = FakeHost()
         let input = LinuxInput(host: host)

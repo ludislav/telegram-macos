@@ -307,6 +307,27 @@ final class MacPlatformTests: XCTestCase, PlatformSurfacePalette {
         }
     }
 
+    private final class KeyWindow: NSWindow {
+        var received: [NSEvent] = []
+
+        override func sendEvent(_ event: NSEvent) { received.append(event) }
+    }
+
+    func testAKeyReachesItsOwnWindowWithoutPassingTheMonitors() throws {
+        _ = NSApplication.shared
+        let application = MacApplication()
+        let window = KeyWindow(contentRect: CGRect(x: 0, y: 0, width: 10, height: 10), styleMask: .borderless, backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        var monitored = 0
+        let monitor = application.monitorLocal(mask: UInt64(NSEvent.EventTypeMask.keyDown.rawValue)) { monitored += 1; return $0 }
+        defer { monitor?.cancel() }
+        let key = try XCTUnwrap(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: .command, timestamp: 0, windowNumber: window.windowNumber,
+                                                 context: nil, characters: "1", charactersIgnoringModifiers: "1", isARepeat: false, keyCode: 18))
+        XCTAssertTrue(application.sendToWindow(key))
+        XCTAssertEqual(window.received, [key])
+        XCTAssertEqual(monitored, 0)
+    }
+
     func testAWindowIsFoundByItsNameWhileItExists() {
         _ = NSApplication.shared
         let application = MacApplication()

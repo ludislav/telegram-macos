@@ -112,6 +112,12 @@ extension MacApplication {
         if let native = event as? NSEvent { NSApp?.postEvent(native, atStart: atStart) }
     }
 
+    func sendToWindow(_ event: PlatformInputEvent) -> Bool {
+        guard let native = event as? NSEvent else { return false }
+        native.window?.sendEvent(native)
+        return true
+    }
+
     func monitorLocal(mask: UInt64, handler: @escaping (PlatformInputEvent) -> PlatformInputEvent?) -> PlatformObservation? {
         let token = NSEvent.addLocalMonitorForEvents(matching: .init(rawValue: .init(mask))) { handler($0) as? NSEvent }
         return token.map(EventMonitor.init)

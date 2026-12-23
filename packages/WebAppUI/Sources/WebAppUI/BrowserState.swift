@@ -1,6 +1,6 @@
 import InlineStickerLayer; import PlatformServices
 import FeatureNavigation
-import Cocoa
+import Foundation
 import AppAnalytics
 import Strings
 import LockdownMode
@@ -144,8 +144,7 @@ public final class BrowserStateContext {
                 value.browser?.closeTab()
                 invoked = true
             } else if keyCodes.contains(where: { $0.rawValue == event.keyPress }) {
-                (event as? NSEvent).map { $0.window?.sendEvent($0) }
-                invoked = true
+                invoked = Platform.current.input.sendToWindow(event) || invoked
             }
         }
         return invoked ? nil : event
