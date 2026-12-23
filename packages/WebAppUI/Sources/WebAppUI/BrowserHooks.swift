@@ -161,7 +161,7 @@ public protocol BrowserSharePreviewMessage: AnyObject {
 }
 
 public protocol BrowserSharePreviewHost: AnyObject {
-    var control: any LoomNativeControl { get }
+    var nativeHost: LoomHost { get }
     func frame(for rect: CGRect) -> CGRect
 }
 

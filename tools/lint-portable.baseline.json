@@ -1,5 +1,5 @@
 {
-  "total": 321,
+  "total": 319,
   "packages": {
     "AIAssistantUI": 13,
     "AssistantStudio": 4,
@@ -48,7 +48,7 @@
     "TelegramXPC": 1,
     "UniqueGiftBackground": 1,
     "WalletUI": 8,
-    "WebAppUI": 12,
+    "WebAppUI": 10,
     "WidgetRenderXPC": 6
   },
   "files": {
@@ -356,14 +356,12 @@
     "packages/WalletUI/Sources/WalletUI/WalletPendingTransferAnimation.swift": ["Cocoa"],
     "packages/WalletUI/Sources/WalletUI/WalletSendAmountField.swift": ["Cocoa"],
     "packages/WebAppUI/Sources/WebAppUI/BrowserPageFind.swift": ["WebKit"],
-    "packages/WebAppUI/Sources/WebAppUI/BrowserState.swift": ["Cocoa"],
     "packages/WebAppUI/Sources/WebAppUI/BrowserTabData.swift": ["WebKit"],
     "packages/WebAppUI/Sources/WebAppUI/InstantViewPage.swift": ["WebKit"],
     "packages/WebAppUI/Sources/WebAppUI/MiniAppAgentBridge.swift": ["WebKit"],
     "packages/WebAppUI/Sources/WebAppUI/WebGameViewController.swift": ["WebKit"],
     "packages/WebAppUI/Sources/WebAppUI/WebKitUnderPageBackground.swift": ["WebKit"],
     "packages/WebAppUI/Sources/WebAppUI/WebappBrowserSession.swift": ["WebKit"],
-    "packages/WebAppUI/Sources/WebAppUI/WebbotShareMessageModal.swift": ["Cocoa"],
     "packages/WebAppUI/Sources/WebAppUI/WebpageModalSession.swift": ["WebKit"],
     "packages/WebAppUI/Sources/WebAppUI/WebsiteController.swift": ["WebKit"],
     "packages/WebAppUI/Sources/WebAppUI/WebsitePage.swift": ["WebKit"],

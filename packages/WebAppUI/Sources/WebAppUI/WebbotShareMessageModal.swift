@@ -1,8 +1,9 @@
 import AppAnalytics
-import Cocoa
+import Foundation
 import InputDataUI
 import LoomCore
 import LoomUI
+import PlatformServices
 import Postbox
 import TelegramContext
 import TelegramCore
@@ -84,7 +85,7 @@ final class WebbotShareMessage: LoomScreenLibrary {
     }
 }
 
-private final class WebbotShareMessagePreviewMedia: LoomNativeControl {
+private final class WebbotShareMessagePreviewMedia: LoomHostProvider {
     static func previewMessage(context: any AccountContextProtocol, bot: EnginePeer, result: ChatContextResult) -> Message {
         var text = ""
         var textAttributes: MessageAttribute?
@@ -129,7 +130,7 @@ private final class WebbotShareMessagePreviewMedia: LoomNativeControl {
         self.analyticsContext = analyticsContext
     }
 
-    var view: NSView { host.control.view }
+    var nativeHost: LoomHost { host.nativeHost }
     var hitPolicy: LoomNativeHitPolicy { message.media.first is TelegramMediaWidget ? .none : .view }
 
     var media: LoomNativeControlFactory {
@@ -155,7 +156,7 @@ private final class WebbotShareMessagePreviewMedia: LoomNativeControl {
         let delivery = analyticsContext?.beginPresentation()
         defer { delivery?.end() }
         let preview = BrowserHooks.shared.makeSharePreviewMessage(CGSize(width: width, height: 0), context, message) { [weak self] in
-            (self?.host?.control.view.superview as? LoomView)?.invalidateMedia { $0 == Self.source }
+            ((self?.host?.nativeHost as? PlatformHost)?.parentHost as? LoomView)?.invalidateMedia { $0 == Self.source }
         }
         self.preview = preview
         presentation = theme

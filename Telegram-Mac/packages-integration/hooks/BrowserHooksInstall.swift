@@ -159,7 +159,7 @@ private final class AppBrowserSharePreviewMessage: BrowserSharePreviewMessage {
         guard let host = AppBrowserSharePreviewHost(item, width: width) else { return nil }
         self.host = host
         host.control.view.setAccessibilityLabel(item.accessibilityLabel ?? text)
-        if let previous = previous?.control.view, let parent = previous.superview {
+        if let previous = previous?.nativeHost.appKitView, let parent = previous.superview {
             parent.addSubview(host.control.view, positioned: .above, relativeTo: previous)
             previous.removeFromSuperview()
         }
@@ -177,6 +177,7 @@ private final class AppBrowserSharePreviewHost: HostedRowOwner, HTMLTwidgetHisto
     private let item: HostedRowItem
     private let mount: Mount
     let control: any LoomNativeControl
+    var nativeHost: LoomHost { control.view }
     private var rect: CGRect
 
     init?(_ item: HostedRowItem, width: CGFloat) {
