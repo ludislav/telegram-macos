@@ -44,6 +44,17 @@ final class AudioPlaybackSnapshotTests: XCTestCase {
         XCTAssertTrue(isMusicPlaybackControllerType(APChatMusicController.self) && isMusicPlaybackControllerType(APProfileSavedController.self) && !isMusicPlaybackControllerType(APChatController.self))
     }
 
+    func testAPlayerIsPublishedAgainOnlyWhenAnotherOneTakesOver() {
+        let context = FeatureTestAccountContext(), peerId = testPeerId(Namespaces.Peer.CloudUser, 7)
+        let players: [APController] = (0 ..< 2).map { _ in APChatMusicController(context: context, chatLocationInput: .peer(peerId: peerId, threadId: nil), isScheduled: false, index: nil) }
+        let current = ValuePromise<APController?>(nil, ignoreRepeated: true)
+        var published: [APController?] = []
+        let observation = current.get().start(next: { published.append($0) })
+        defer { observation.dispose() }
+        for player in [players[0], players[0], players[1], nil] { current.set(player) }
+        XCTAssertEqual(published, [nil, players[0], players[1], nil])
+    }
+
     func testStartedMessageReplacesTheSharedPlayer() {
         let context = FeatureTestAccountContext(), peerId = testPeerId(Namespaces.Peer.CloudUser, 7)
         let players = (0 ..< 2).map { _ in APChatMusicController(context: context, chatLocationInput: .peer(peerId: peerId, threadId: nil), isScheduled: false, index: nil) }
