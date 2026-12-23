@@ -50,6 +50,10 @@ open class HostedRowItem: NSObject {
         return false
     }
 
+    open var isSelectable: Bool {
+        return false
+    }
+
     open private(set) var height: CGFloat = 60
 
     open var backdorColor: PlatformColor {

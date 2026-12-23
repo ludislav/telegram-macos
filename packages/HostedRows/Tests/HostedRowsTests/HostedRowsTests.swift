@@ -47,10 +47,19 @@ private final class ChevronRowItem: HostedRowItem {
     override var accessibilityValue: String? { "You receive 85%. Change Fee >" }
 }
 
+private final class SelectableRowItem: HostedRowItem {
+    override var isSelectable: Bool { true }
+}
+
 final class HostedRowsTests: XCTestCase {
     override func setUp() {
         super.setUp()
         HostedRowsTestBootstrap.install()
+    }
+
+    func testARowIsSelectableOnlyWhenItSaysSo() {
+        let rows = [HostedRowItem(NSSize(width: 320, height: 0), stableId: 1), SelectableRowItem(NSSize(width: 320, height: 0), stableId: 2)]
+        XCTAssertEqual(rows.map(\.isSelectable), [false, true])
     }
 
     func testWidthFollowsTheOwnerThenTheLastMeasuredWidth() {

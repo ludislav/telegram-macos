@@ -20,6 +20,7 @@ public protocol ChatHistoryMessageRow: ChatHistoryEntryRow, ChatMediaParentRowIt
     var isSharable: Bool { get }
     var canHasFloatingPhoto: Bool { get }
     var historyChannelCommentButton: Bool? { get }
+    var isSelectable: Bool { get }
     var isSelectedMessage: Bool { get }
     var historyRowActions: ChatHistoryRowActions { get }
     var historyEffectContentSize: CGSize { get }
